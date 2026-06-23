@@ -43,8 +43,9 @@
   .navrow{
     display:flex; align-items:center; justify-content:space-between;
     padding:20px 32px; max-width:1040px; margin:0 auto;
+    position:relative;
   }
-  .brand{font-family:var(--serif); font-weight:600; font-size:19px; letter-spacing:0.3px;}
+  .brand{font-family:var(--serif); font-weight:600; font-size:19px; letter-spacing:0.3px; position:relative; z-index:5;}
   .navlinks{display:flex; gap:34px; align-items:center;}
   .navlink{
     font-size:13px; letter-spacing:0.4px; text-transform:uppercase; color:var(--grey-dark);
@@ -57,7 +58,7 @@
     transition:opacity .2s;
   }
   .navcta:hover{opacity:0.75;}
-  .navtoggle{display:none; background:none; border:none; color:var(--ink); font-size:22px; cursor:pointer;}
+  .navtoggle{display:none; background:none; border:none; color:var(--ink); font-size:22px; cursor:pointer; position:relative; z-index:5; padding:6px; line-height:1;}
 
   @media (max-width:760px){
     .navlinks{
@@ -65,8 +66,9 @@
       flex-direction:column; align-items:flex-start; padding:24px 32px; gap:20px;
       border-bottom:1px solid var(--grey-line);
       transform:translateY(-110%); transition:transform .25s ease;
+      visibility:hidden; pointer-events:none; z-index:1;
     }
-    .navlinks.open{transform:translateY(0);}
+    .navlinks.open{transform:translateY(0); visibility:visible; pointer-events:auto;}
     .navtoggle{display:block;}
   }
 
@@ -124,6 +126,9 @@
 
   /* ---------- SECTION SHELL ---------- */
   section{padding:130px 0;}
+  @media (max-width:600px){
+    section{padding:80px 0;}
+  }
   .num-eyebrow{
     font-family:var(--serif); font-size:14px; color:var(--grey); margin-bottom:16px;
     letter-spacing:0.5px;
@@ -237,6 +242,7 @@
 
   .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
   .reveal.in{opacity:1; transform:translateY(0);}
+
 </style>
 </head>
 <body>
@@ -523,16 +529,19 @@
   navtoggle.addEventListener('click', () => {
     const isOpen = navlinks.classList.toggle('open');
     navtoggle.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
   });
   navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     navlinks.classList.remove('open');
     navtoggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
   }));
 
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
 </script>
 
 </body>
