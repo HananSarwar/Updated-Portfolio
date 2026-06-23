@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Hanan Sarwar — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A0A0A;
+    --paper:#FAFAF8;
+    --grey:#8A8A85;
+    --grey-line:#D8D6D0;
+    --grey-dark:#3A3A38;
+    --serif:'Fraunces', serif;
+    --sans:'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important;}
+  }
+  a{color:var(--ink); text-decoration:none;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--ink); outline-offset:3px;}
+
+  .wrap{max-width:1040px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(250,250,248,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--grey-line);
+  }
+  .navrow{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px; max-width:1040px; margin:0 auto;
+  }
+  .brand{font-family:var(--serif); font-weight:600; font-size:19px; letter-spacing:0.3px;}
+  .navlinks{display:flex; gap:34px; align-items:center;}
+  .navlink{
+    font-size:13px; letter-spacing:0.4px; text-transform:uppercase; color:var(--grey-dark);
+    transition:color .2s; padding-bottom:2px; border-bottom:1px solid transparent;
+  }
+  .navlink:hover{color:var(--ink); border-bottom-color:var(--ink);}
+  .navcta{
+    font-size:13px; letter-spacing:0.4px; text-transform:uppercase;
+    color:var(--paper); background:var(--ink); padding:10px 20px; border-radius:2px;
+    transition:opacity .2s;
+  }
+  .navcta:hover{opacity:0.75;}
+  .navtoggle{display:none; background:none; border:none; color:var(--ink); font-size:22px; cursor:pointer;}
+
+  @media (max-width:760px){
+    .navlinks{
+      position:fixed; top:69px; left:0; right:0; background:var(--paper);
+      flex-direction:column; align-items:flex-start; padding:24px 32px; gap:20px;
+      border-bottom:1px solid var(--grey-line);
+      transform:translateY(-110%); transition:transform .25s ease;
+    }
+    .navlinks.open{transform:translateY(0);}
+    .navtoggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    position:relative; padding-top:90px;
+  }
+  .hero-mono{
+    position:absolute; right:-40px; top:50%; transform:translateY(-50%);
+    font-family:var(--serif); font-size:min(46vw,560px); font-weight:600; color:var(--ink);
+    opacity:0.04; line-height:1; user-select:none; pointer-events:none; letter-spacing:-10px;
+  }
+  .eyebrow{
+    font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--grey);
+    margin-bottom:22px; position:relative; z-index:2;
+  }
+  .hero h1{
+    font-family:var(--serif); font-weight:600; line-height:0.98;
+    font-size:clamp(48px,9vw,108px); letter-spacing:-1.5px;
+    position:relative; z-index:2;
+  }
+  .hero h1 .line{display:block; overflow:hidden;}
+  .hero h1 .line span{display:inline-block; transform:translateY(110%); animation:riseUp .8s cubic-bezier(.2,.8,.2,1) forwards;}
+  .hero h1 .line:nth-child(1) span{animation-delay:.05s;}
+  .hero h1 .line:nth-child(2) span{animation-delay:.18s;}
+  @keyframes riseUp{to{transform:translateY(0);}}
+
+  .hero-sub{
+    margin-top:30px; max-width:540px; font-size:18px; color:var(--grey-dark);
+    position:relative; z-index:2; font-weight:400;
+    opacity:0; animation:fadeUp .7s ease forwards; animation-delay:.5s;
+  }
+  .hero-meta{
+    margin-top:42px; display:flex; gap:0; flex-wrap:wrap; position:relative; z-index:2;
+    opacity:0; animation:fadeUp .7s ease forwards; animation-delay:.65s;
+  }
+  .hero-meta span{
+    font-size:13px; letter-spacing:0.3px; color:var(--grey-dark); padding-right:18px; margin-right:18px;
+    border-right:1px solid var(--grey-line);
+  }
+  .hero-meta span:last-child{border-right:none;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+  .scrollcue{
+    position:absolute; bottom:40px; left:32px; font-size:12px; letter-spacing:1.5px;
+    text-transform:uppercase; color:var(--grey); display:flex; align-items:center; gap:10px; z-index:2;
+  }
+  .scrollcue .bar{width:1px; height:28px; background:var(--grey-line); position:relative; overflow:hidden;}
+  .scrollcue .bar::after{
+    content:''; position:absolute; top:0; left:0; width:100%; height:9px; background:var(--ink);
+    animation:travel 1.9s ease-in-out infinite;
+  }
+  @keyframes travel{0%{top:-30%;}100%{top:110%;}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:130px 0;}
+  .num-eyebrow{
+    font-family:var(--serif); font-size:14px; color:var(--grey); margin-bottom:16px;
+    letter-spacing:0.5px;
+  }
+  h2.sectitle{
+    font-family:var(--serif); font-size:clamp(34px,5vw,52px); font-weight:600; letter-spacing:-1px;
+    margin-bottom:20px;
+  }
+  .secintro{color:var(--grey-dark); max-width:560px; font-size:16.5px; margin-bottom:64px;}
+  .rule{height:1px; background:var(--grey-line); width:100%; margin:0 0 64px;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:start;}
+  @media (max-width:780px){.about-grid{grid-template-columns:1fr; gap:40px;}}
+  .about-text p{color:var(--grey-dark); margin-bottom:20px; font-size:17px;}
+  .about-text strong{color:var(--ink); font-weight:600;}
+  .about-text p:first-of-type{
+    font-family:var(--serif); font-size:23px; color:var(--ink); font-weight:500; line-height:1.5;
+  }
+
+  .stack-block{margin-bottom:30px;}
+  .stack-block h3{
+    font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--grey);
+    margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--grey-line);
+  }
+  .chipgrid{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{
+    font-size:13.5px; color:var(--ink); border:1px solid var(--grey-line);
+    padding:7px 14px; border-radius:30px; background:transparent;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project{
+    border-top:1px solid var(--grey-line);
+    padding:42px 0; display:grid; grid-template-columns:80px 1fr; gap:28px;
+    transition:padding-left .3s ease;
+  }
+  .project:hover{padding-left:8px;}
+  .project:last-child{border-bottom:1px solid var(--grey-line);}
+  .proj-index{font-family:var(--serif); font-size:16px; color:var(--grey); padding-top:4px;}
+  .proj-head{
+    display:flex; justify-content:space-between; align-items:baseline; gap:20px; flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .proj-title{font-family:var(--serif); font-size:26px; font-weight:600;}
+  .proj-tag{font-size:12px; letter-spacing:0.5px; text-transform:uppercase; color:var(--grey); white-space:nowrap;}
+  .proj-stack{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .proj-stack span{
+    font-size:11.5px; letter-spacing:0.3px; color:var(--grey-dark);
+    border:1px solid var(--grey-line); padding:4px 10px; border-radius:20px;
+  }
+  .proj-desc{color:var(--grey-dark); font-size:15.5px; max-width:620px;}
+  .proj-desc li{margin-bottom:6px; margin-left:18px;}
+
+  @media (max-width:600px){
+    .project{grid-template-columns:1fr; gap:10px;}
+    .proj-title{font-size:22px;}
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:0;}
+  @media (max-width:780px){.skill-cols{grid-template-columns:1fr;}}
+  .skill-col{border-left:1px solid var(--grey-line); padding:0 32px;}
+  .skill-col:first-child{border-left:none; padding-left:0;}
+  @media (max-width:780px){
+    .skill-col{border-left:none; border-top:1px solid var(--grey-line); padding:32px 0;}
+    .skill-col:first-child{border-top:none; padding-top:0;}
+  }
+  .skill-col h3{
+    font-family:var(--serif); font-size:18px; font-weight:600; margin-bottom:20px;
+  }
+  .skill-col ul{list-style:none;}
+  .skill-col li{
+    font-size:15.5px; color:var(--grey-dark); padding:9px 0; border-top:1px solid var(--grey-line);
+  }
+  .skill-col li:first-child{border-top:none;}
+
+  /* ---------- CREDENTIALS ---------- */
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:64px;}
+  @media (max-width:780px){.split{grid-template-columns:1fr; gap:48px;}}
+  .col-label{
+    font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--grey);
+    margin-bottom:24px; padding-bottom:12px; border-bottom:1px solid var(--ink);
+  }
+  .ti{padding:20px 0; border-top:1px solid var(--grey-line);}
+  .ti:first-of-type{border-top:none; padding-top:0;}
+  .ti-title{font-family:var(--serif); font-weight:600; font-size:18px; margin-bottom:4px;}
+  .ti-sub{font-size:14px; color:var(--grey-dark);}
+  .ti-date{font-size:13px; color:var(--grey); margin-top:3px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{text-align:center;}
+  .contact h2{
+    font-family:var(--serif); font-size:clamp(40px,7vw,76px); font-weight:600; letter-spacing:-1.5px;
+    margin-bottom:24px; line-height:1.05;
+  }
+  .contact p{color:var(--grey-dark); font-size:17px; max-width:440px; margin:0 auto 44px;}
+  .contact-links{display:flex; justify-content:center; gap:18px; flex-wrap:wrap;}
+  .clink{
+    font-size:14px; letter-spacing:0.4px; padding:14px 28px; border-radius:2px;
+    border:1px solid var(--ink); transition:background .2s, color .2s;
+  }
+  .clink:hover{background:var(--ink); color:var(--paper);}
+  .clink.primary{background:var(--ink); color:var(--paper);}
+  .clink.primary:hover{background:transparent; color:var(--ink);}
+
+  footer{
+    padding:36px 0; text-align:center; font-size:12.5px; color:var(--grey);
+    border-top:1px solid var(--grey-line); letter-spacing:0.3px;
+  }
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navrow">
+    <div class="brand">Hanan Sarwar</div>
+    <button class="navtoggle" id="navtoggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <div class="navlinks" id="navlinks">
+      <a class="navlink" href="#about">About</a>
+      <a class="navlink" href="#projects">Projects</a>
+      <a class="navlink" href="#skills">Skills</a>
+      <a class="navlink" href="#credentials">Credentials</a>
+      <a class="navcta" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-mono">HS</div>
+  <div class="wrap">
+    <div class="eyebrow">Software Engineering Student — COMSATS University</div>
+    <h1>
+      <span class="line"><span>Muhammad Hanan</span></span>
+      <span class="line"><span>Sarwar.</span></span>
+    </h1>
+    <p class="hero-sub">I build full-stack applications, experiment with secure systems, and turn ideas into working software — one project at a time.</p>
+    <div class="hero-meta">
+      <span>BS Software Engineering</span>
+      <span>6th Semester</span>
+      <span>Sialkot, Pakistan</span>
+    </div>
+  </div>
+  <div class="scrollcue"><div class="bar"></div>Scroll</div>
+</header>
+
+<main>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="num-eyebrow">01 — About</div>
+      <h2 class="sectitle reveal">A bit about me</h2>
+      <div class="rule"></div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I like building things that work, then making them better.</p>
+          <p>I'm a <strong>Software Engineering undergraduate</strong> at <strong>COMSATS University Islamabad</strong>, currently in my 6th semester. Over the past few years I've worked across the stack — from console-level Python programs to full production-style web applications.</p>
+          <p>My projects range from a <strong>MERN-stack fitness platform</strong> and a <strong>WordPress e-commerce store</strong> to systems built in <strong>Java and C++</strong> using real data structures, and a <strong>Python application exploring encryption and secure communication</strong>. I enjoy the variety — every project teaches me something the last one didn't.</p>
+        </div>
+        <div class="reveal">
+          <div class="stack-block">
+            <h3>Languages</h3>
+            <div class="chipgrid">
+              <span class="chip">Python</span><span class="chip">Java</span><span class="chip">C / C++</span>
+              <span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span>
+            </div>
+          </div>
+          <div class="stack-block">
+            <h3>Frameworks &amp; Platforms</h3>
+            <div class="chipgrid">
+              <span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span>
+              <span class="chip">MongoDB</span><span class="chip">WordPress</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="num-eyebrow">02 — Selected Work</div>
+      <h2 class="sectitle reveal">Projects</h2>
+      <p class="secintro reveal">Seven projects, in no particular order of importance — each one built to learn something specific.</p>
+
+      <div class="project reveal">
+        <div class="proj-index">01</div>
+        <div>
+          <div class="proj-head">
+            <div class="proj-title">FitSphere</div>
+            <div class="proj-tag">Full-stack Web App</div>
+          </div>
+          <div class="proj-stack"><span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span></div>
+          <ul class="proj-desc">
+            <li>A fitness platform that delivers personalized daily fitness and health tips based on the user's age and profile.</li>
+            <li>Built with a React frontend, REST APIs on Node/Express, and MongoDB for data persistence.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <div class="proj-index">02</div>
+        <div>
+          <div class="proj-head">
+            <div class="proj-title">Secure Communication System</div>
+            <div class="proj-tag">Python · Security</div>
+          </div>
+          <div class="proj-stack"><span>Python</span><span>AES</span><span>SHA</span></div>
+          <ul class="proj-desc">
+            <li>A chat application that encrypts and decrypts every message using AES and SHA-based algorithms.</li>
+            <li>Includes simulated attack scenarios to test and demonstrate detection of tampered or intercepted messages.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <div class="proj-index">03</div>
+        <div>
+          <div class="proj-head">
+            <div class="proj-title">Chappal Store</div>
+            <div class="proj-tag">WordPress · E-commerce</div>
+          </div>
+          <div class="proj-stack"><span>WordPress</span><span>E-commerce</span></div>
+          <ul class="proj-desc">
+            <li>A full-fledged e-commerce store built end-to-end on WordPress.</li>
+            <li>Managed live inventory, product listings, and the complete checkout and order process.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <div class="proj-index">04</div>
+        <div>
+          <div class="proj-head">
+            <div class="proj-title">Airplane Management System</div>
+            <div class="proj-tag">Java · OOP</div>
+          </div>
+          <div class="proj-stack"><span>Java</span><span>OOP</span></div>
+          <ul class="proj-desc">
+            <li>Manages core airline operations, including ticket booking and seat reservation handling.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <div class="proj-index">05</div>
+        <div>
+          <div class="proj-head">
+            <div class="proj-title">Inventory Management System</div>
+            <div class="proj-tag">C++ · DSA</div>
+          </div>
+          <div class="proj-stack"><span>C++</span><span>DSA</span></div>
+          <ul class="proj-desc">
+            <li>An inventory tracking system built on core Data Structures &amp; Algorithms for efficient data handling.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <div class="proj-index">06</div>
+        <div>
+          <div class="proj-head">
+            <div class="proj-title">Tic Tac Toe</div>
+            <div class="proj-tag">JavaScript · OOP</div>
+          </div>
+          <div class="proj-stack"><span>JavaScript</span><span>OOP</span></div>
+          <ul class="proj-desc">
+            <li>A browser-based Tic Tac Toe game built using Object-Oriented Programming for clean, modular logic.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project reveal">
+        <div class="proj-index">07</div>
+        <div>
+          <div class="proj-head">
+            <div class="proj-title">Number Guessing Game</div>
+            <div class="proj-tag">Python</div>
+          </div>
+          <div class="proj-stack"><span>Python</span></div>
+          <ul class="proj-desc">
+            <li>A console game that gives proximity-based hints — "too close" or "too far" — and reports the number of attempts taken to win.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="num-eyebrow">03 — Capabilities</div>
+      <h2 class="sectitle reveal">Skills</h2>
+      <div class="rule"></div>
+      <div class="skill-cols">
+        <div class="skill-col reveal">
+          <h3>Languages</h3>
+          <ul>
+            <li>Python</li><li>Java</li><li>C / C++</li>
+            <li>JavaScript</li><li>HTML &amp; CSS</li>
+          </ul>
+        </div>
+        <div class="skill-col reveal">
+          <h3>Frameworks &amp; Platforms</h3>
+          <ul>
+            <li>React.js</li><li>Node.js</li><li>Express.js</li>
+            <li>MongoDB</li><li>WordPress</li>
+          </ul>
+        </div>
+        <div class="skill-col reveal">
+          <h3>Concepts</h3>
+          <ul>
+            <li>Object-Oriented Programming</li>
+            <li>Data Structures &amp; Algorithms</li>
+            <li>Information Security (AES, SHA)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="credentials">
+    <div class="wrap">
+      <div class="num-eyebrow">04 — Background</div>
+      <h2 class="sectitle reveal">Education &amp; Certifications</h2>
+      <div class="rule"></div>
+      <div class="split">
+        <div class="reveal">
+          <div class="col-label">Education</div>
+          <div class="ti">
+            <div class="ti-title">BS Software Engineering</div>
+            <div class="ti-sub">COMSATS University Islamabad</div>
+            <div class="ti-date">Currently in 6th Semester</div>
+          </div>
+          <div class="ti">
+            <div class="ti-title">Intermediate — ICS, Physics</div>
+            <div class="ti-date">2020 – 2022</div>
+          </div>
+          <div class="ti">
+            <div class="ti-title">Matriculation</div>
+            <div class="ti-date">2018 – 2020</div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="col-label">Certifications</div>
+          <div class="ti">
+            <div class="ti-title">Microsoft Word Associate</div>
+            <div class="ti-sub">Microsoft</div>
+            <div class="ti-date">2021</div>
+          </div>
+          <div class="ti">
+            <div class="ti-title">SEO Certification</div>
+            <div class="ti-sub">NS Training</div>
+            <div class="ti-date">2023</div>
+          </div>
+          <div class="ti">
+            <div class="ti-title">WordPress Certification</div>
+            <div class="ti-sub">NS Training</div>
+            <div class="ti-date">2023</div>
+          </div>
+          <div class="ti">
+            <div class="ti-title">Competitive Examination — Participation</div>
+            <div class="ti-sub">Fikr-e-Ehsaas Ghar</div>
+            <div class="ti-date">2018 &amp; 2019</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div class="reveal">
+        <h2>Let's<br>work together.</h2>
+        <p>Open to software development roles, internships, and collaborations. Reach out — I reply quickly.</p>
+        <div class="contact-links">
+          <a class="clink primary" href="mailto:muhammadhanansarwar75@gmail.com">Email me</a>
+          <a class="clink" href="https://www.linkedin.com/in/m-hanan-sarwar-534372295/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="clink" href="tel:+923038418180">0303-8418180</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Muhammad Hanan Sarwar — Sialkot, Pakistan
+</footer>
+
+<script>
+  const navtoggle = document.getElementById('navtoggle');
+  const navlinks = document.getElementById('navlinks');
+  navtoggle.addEventListener('click', () => {
+    const isOpen = navlinks.classList.toggle('open');
+    navtoggle.setAttribute('aria-expanded', isOpen);
+  });
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navlinks.classList.remove('open');
+    navtoggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
